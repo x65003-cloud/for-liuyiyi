@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffeef3">
+<meta name="description" content="写给刘怡怡的一封信">
+<title>给刘怡怡的一封信</title>
+<style>
+/* ===== 基础 ===== */
+:root{
+  --bg:#ffeef3;
+  --ink:#5c3743;
+  --gold:#c96e88;
+  --rose:#e78f9c;
+  --paper:#fffdfb;
+  --paper-ink:#3f3038;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#ffeef3;}
+body{
+  background:
+    radial-gradient(110% 70% at 50% 112%, rgba(255,182,205,.75), transparent 62%),
+    radial-gradient(90% 60% at 12% 0%, rgba(255,214,228,.85), transparent 60%),
+    linear-gradient(180deg,#fff6f9 0%, #ffeef4 45%, #ffe2ec 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:none;}
+body.reading #petals{display:block;}
+
+/* ===== 拆信页 ===== */
+#gate{
+  position:relative;z-index:1;
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px 46px;
+  max-width:640px;margin:0 auto;
+  transition:opacity .6s ease, transform .6s ease;
+}
+#gate.gate-out{opacity:0;transform:translateY(-18px);pointer-events:none;}
+
+.eyebrow{
+  margin:0 0 14px;
+  font-size:13px;letter-spacing:.5em;text-indent:.5em;
+  color:var(--gold);opacity:.9;
+  animation:fadeUp .9s .1s both;
+}
+.gate-title{
+  margin:0 0 34px;
+  font-family:inherit;
+  font-weight:600;
+  font-size:clamp(24px,6.6vw,36px);
+  line-height:1.4;letter-spacing:.06em;text-align:center;
+  color:#6b3a4a;
+  text-shadow:0 2px 30px rgba(214,130,155,.25);
+  animation:fadeUp .9s .22s both;
+}
+
+/* 信封 */
+.envelope{
+  position:relative;
+  width:min(300px,78vw);aspect-ratio:300/200;
+  margin:0 0 36px;
+  perspective:1000px;
+  animation:fadeUp 1s .36s both;
+}
+.env-back{
+  position:absolute;inset:0;border-radius:10px;z-index:0;
+  background:linear-gradient(160deg,#f4b3c4,#e28ea4);
+  box-shadow:0 30px 55px -22px rgba(190,110,135,.55),inset 0 0 0 1px rgba(255,255,255,.5);
+}
+.letter-peek{
+  position:absolute;left:8%;right:8%;top:14%;bottom:11%;z-index:2;
+  background:#ffffff;
+  border-radius:6px 6px 4px 4px;
+  transition:transform 1s cubic-bezier(.2,.85,.25,1);
+  box-shadow:0 -8px 20px -12px rgba(170,100,120,.45);
+}
+.env-pocket{
+  position:absolute;inset:0;z-index:3;border-radius:10px;
+  background:linear-gradient(168deg,#f7b3c5 0%,#ea93ab 55%,#e2819c 100%);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.env-pocket::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(155deg,rgba(255,255,255,.28),transparent 45%);
+}
+.env-flap{
+  position:absolute;left:0;top:0;width:100%;height:64%;z-index:4;
+  background:linear-gradient(175deg,#fac2d1,#f0a0b6);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .9s cubic-bezier(.4,.1,.2,1), z-index 0s;
+  border-radius:10px 10px 0 0;
+  filter:drop-shadow(0 6px 8px rgba(170,90,115,.35));
+}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1;}
+.envelope.open .letter-peek{transform:translateY(-52%) scale(1);}
+
+/* 问题卡 */
+.quiz{width:100%;max-width:430px;text-align:center;animation:fadeUp 1s .5s both;}
+.q-label{margin:0 0 10px;font-size:12px;letter-spacing:.3em;text-indent:.3em;color:rgba(92,55,67,.55);}
+.q-title{margin:0 0 22px;font-size:20px;font-weight:600;letter-spacing:.03em;color:#5c3743;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.opts button{
+  appearance:none;font-family:inherit;
+  padding:14px 8px;border-radius:14px;
+  font-size:16.5px;letter-spacing:.03em;
+  color:var(--ink);
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(214,130,152,.38);
+  box-shadow:0 10px 24px -18px rgba(190,110,135,.5);
+  cursor:pointer;
+  transition:background .25s,border-color .25s,transform .15s,color .25s,opacity .3s;
+  -webkit-user-select:none;user-select:none;
+}
+.opts button:hover{background:rgba(255,255,255,.95);border-color:rgba(214,130,152,.75);}
+.opts button:active{transform:scale(.96);}
+.opts button:disabled{cursor:default;opacity:.75;}
+.opts button.correct{
+  background:linear-gradient(135deg,#f3a6bd,#e07493);
+  border-color:transparent;color:#fff;font-weight:700;
+  box-shadow:0 10px 30px -10px rgba(226,130,158,.6);
+  opacity:1;
+}
+.opts button.wrong{animation:shake .42s ease;border-color:rgba(214,90,110,.7);background:rgba(240,120,140,.12);}
+.hint{
+  margin:18px 0 0;min-height:1.6em;
+  font-size:14px;line-height:1.6;letter-spacing:.02em;
+  color:#c2566f;opacity:0;transition:opacity .4s ease;
+}
+.hint.show{opacity:1;}
+.hint.good{color:var(--gold);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(3px);}}
+
+/* ===== 信页 ===== */
+#letter{display:none;position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 0 46px;}
+#letter.show{display:block;}
+
+/* 信纸 */
+.paper{
+  position:relative;margin:0 16px;
+  padding:40px 26px 32px;
+  border-radius:18px;
+  background:
+    radial-gradient(130% 80% at 50% 0%, #ffffff 0%, #fffbfd 55%, #fff2f6 100%);
+  color:var(--paper-ink);
+  box-shadow:
+    0 30px 70px -34px rgba(190,110,135,.55),
+    0 0 0 1px rgba(255,255,255,.9) inset;
+  overflow:hidden;
+}
+.paper::before{
+  content:"✦";
+  display:block;text-align:center;
+  font-size:13px;color:#e3a4b5;opacity:.9;
+  margin:-10px 0 26px;letter-spacing:.6em;text-indent:.6em;
+}
+.p{
+  margin:0;
+  font-size:17px;line-height:1.95;letter-spacing:.025em;
+  text-align:justify;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .95s ease, transform .95s cubic-bezier(.2,.7,.2,1);
+}
+.p.show{opacity:1;transform:none;}
+.sign{
+  margin:8px 0 0;
+  text-align:right;
+  font-size:17px;letter-spacing:.06em;
+  color:#b5677e;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .9s ease .15s, transform .9s ease .15s;
+}
+.sign.show{opacity:1;transform:none;}
+.sign .date{display:block;margin-top:10px;font-size:13px;letter-spacing:.12em;opacity:.8;}
+.sign .count{display:block;margin-top:30px;font-size:13px;letter-spacing:.08em;opacity:.72;}
+
+@media (max-width:360px){
+  .opts{grid-template-columns:1fr 1fr;gap:9px;}
+  .opts button{font-size:15.5px;padding:13px 6px;}
+  .paper{padding:34px 20px 28px;}
+  .p{font-size:16.2px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  .p,.sign{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ===== 视图一：拆信问题 ===== -->
+<main id="gate">
+  <p class="eyebrow">致 刘怡怡</p>
+  <h1 class="gate-title">一封信，只能你来拆</h1>
+
+  <div class="envelope" id="env" aria-hidden="true">
+    <div class="env-back"></div>
+    <div class="letter-peek"></div>
+    <div class="env-pocket"></div>
+    <div class="env-flap"></div>
+  </div>
+
+  <section class="quiz" id="quiz">
+    <p class="q-label">拆信之前 · 先回答我一个问题</p>
+    <h2 class="q-title">我们第一次遇见，是哪一天？</h2>
+    <div class="opts" id="opts">
+      <button type="button" data-k="2-27">2月27日</button>
+      <button type="button" data-k="3-31">3月31日</button>
+      <button type="button" data-k="4-1">4月1日</button>
+      <button type="button" data-k="4-2">4月2日</button>
+    </div>
+    <p class="hint" id="hint" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<!-- ===== 视图二：信 ===== -->
+<main id="letter">
+  <article class="paper" id="paper">
+    <p class="p">哈喽 刘怡怡 不知不觉中 我们已经认识301天 在一起268天了</p>
+    <p class="p">记得最开始 我太无聊 在网易云的一起听里找来找去 最后都准备睡觉了 遇见了你 我还记得 那天是2月27日</p>
+    <p class="p">刚开始认识你 看你朋友圈 我在想 你朋友好多 应该也不怎么会理我吧 可没想到 你竟然每天都在找我 我以为你是太无聊了吧 我就一直陪着你说话 就这样一天一天过去了</p>
+    <p class="p">3月31日下午 你向我表了白 我很惊讶 我没给你转过钱 也没给你看过我长什么样子 我不知道你喜欢我什么 我很惊慌 我就跟你说想和你做朋友 但是你说谈不了就不用再说话了 或许那时我已经对你产生了些情愫 我舍不得你 就这样浑浑噩噩过了一晚</p>
+    <p class="p">4月1日中午 睡醒后 下午我们又聊了一段时间 我跟你说 我们先试一个月 其实那时我也不知道你对我到底是什么意思 是喜欢呢 还是新鲜感呢 我也搞不清楚 但是我记得你那时候很震惊 一直在问我是真的假的 是不是骗你的 笑死我了 你好可爱 随后 我又让你亲亲我 没想到你不会 我就教你 mua mu a 记得你刚发给我时 我听着笑了半天 感觉你一直在尝试</p>
+    <p class="p">可惜 天有不测风云 我们都上学了 每天的交流就只有晚上 可这阻挡不了我们的爱 于是又慢慢地到了暑假 刚开始还好 你也能天天陪着我 后面你去了你妈妈那里 我就突然感觉好失落 我们每天都没怎么说话 打语音也很少很少了 我好难过 后面你有了点时间 我便向你提出了分手 我狠下心把你所有联系方式删除拉黑 就连抖音也注销了 我也没想到我可以这样狠心 我发誓 以后对谁狠心我也不会再对你狠心 后面你让朋友加了我 你又跟我说你一晚上都没睡着 你在想我 你不想和我分手 刘怡怡你怎么这么笨呀 我都这样对你了你还这么喜欢我 后面呢 还是发生了很多不好的事情 我就不一一细说了 但好在 我们终究是熬过来了</p>
+    <p class="p">后面我们打了视频 我以为我们就到此为止了 可是你竟然一点都没嫌弃我的模样 我很意外</p>
+    <p class="p">没遇到你以前 我以为我不会再全身心投入一段新感情了 直到你的出现</p>
+    <p class="p">你总说我不需要你 我不爱你 可我想和你说 我爱你 我需要你 我比你想的还要爱你 也比你想的还要需要你 我离不开你了 从小到大 除了我爷爷奶奶外 能纵容我的小脾气和情绪的 只有你 没有血缘关系还愿意给我花钱的 也只有你 我不知道我哪里值得你对我这么好 我这样一个人 要钱没钱 要颜没颜 要家庭也没家庭 甚至学习生涯也中断了 按理说我就该这样浑浑噩噩地直到死去 有时候我也很害怕 我害怕你离开我 我害怕你有了更好的人而放弃我 我害怕你不要我了</p>
+    <p class="p">其实 我也不知道我是什么时候开始依赖上你 真正喜欢上你的 只知道看见好吃的好玩的 我会先想到给你看 受了委屈 我会先想到和你说 甚至有时候突然就好想你 我好想抱抱你 我好想亲亲你 也许这就是喜欢</p>
+    <p class="p">记得刚开始 你是一个很拧巴的性格 生气了也不敢说 受了委屈也不敢说出来 我问你 你说怕我不喜欢你了 唉 我的宝宝怎么这么可爱 现在你敢和我开玩笑 也敢跟我耍脾气了 我终于养好我老婆啦 我好爱你</p>
+    <p class="p">退学之后我的梦也多了许多 大多都是关于我和你的 可每次早上起床 发现这只是一个梦 眼睛便好像起雾了一般 眼角也悄然流下几滴泪水</p>
+    <p class="p">有时看见别的情侣 我会想到我们在一起的样子 刷到别人结婚 我会想到和你结婚的样子 看见别人那么幸福 虽然也会羡慕 但我好像看见了我们的未来一样</p>
+    <p class="p">有时呢 又好心疼你 你妈妈只在乎你的学习 从不在乎 或者说不太在乎你的其他事情 你被你妈妈打骂了 我也只能在屏幕前流泪 打几个冰冷的字安慰你 每当这时 我就好想出现在你身边抱抱你 让你依偎在我怀里哭出来 就这样不说话 也肯定比那几个字强多了 你家里的其他人 也不太宠爱你 没关系 他们给不了你的爱 我会数十倍 数百倍地弥补给你 你只需要在我身边做一只小猫就好了 再多爱我一点</p>
+    <p class="p">有时晚上我很崩溃 你为什么偏偏出现在我没钱的时候 我感觉好亏欠你 为什么她们有的你没有 我想让你再依赖我些 可我现在没有一点能力 只有这毫无意义的真心</p>
+    <p class="p">上天入地 我再也找不到比你更爱我的人了</p>
+    <p class="p">希望我们的以后越来越好 我们也要继续磨合下去 我也会时刻提醒自己 即使是吵架 我们也要有话说</p>
+    <p class="p">最后我想和你说 我武荣轩一定会娶到刘怡怡的 我爱你</p>
+    <p class="sign" id="sign">——武荣轩<span class="date">2026.12.24</span><span class="count">共1520字</span></p>
+  </article>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 星空背景 ---------- */
+  (function stars(){
+    var cvs = $('#stars'), ctx = cvs.getContext('2d');
+    if(!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, list = [];
+    function build(){
+      W = cvs.width = Math.round(innerWidth * dpr);
+      H = cvs.height = Math.round(innerHeight * dpr);
+      cvs.style.width = innerWidth + 'px';
+      cvs.style.height = innerHeight + 'px';
+      var n = Math.round(innerWidth * innerHeight / 4600);
+      list = [];
+      for(var i = 0; i < n; i++){
+        list.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: (Math.random() * 1.15 + 0.35) * dpr,
+          p: Math.random() * Math.PI * 2,
+          s: Math.random() * 0.014 + 0.004,
+          b: 0.22 + Math.random() * 0.6
+        });
+      }
+    }
+    function draw(t){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < list.length; i++){
+        var st = list[i];
+        var a = reduce ? st.b : st.b * (0.5 + 0.5 * Math.sin(t * st.s + st.p));
+        ctx.globalAlpha = Math.max(0, a);
+        ctx.fillStyle = i % 9 === 0 ? '#e394ac' : '#ffffff';
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if(!reduce) requestAnimationFrame(draw);
+    }
+    build();
+    draw(0);
+    var tmr = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(tmr);
+      tmr = setTimeout(function(){ build(); if(reduce) draw(0); }, 180);
+    });
+  })();
+
+  /* ---------- 拆信问答 ---------- */
+  var locked = false;
+  var hint = $('#hint');
+  var gate = $('#gate');
+  var letter = $('#letter');
+  var env = $('#env');
+  var btns = $$('#opts button');
+  var WRONG = {
+    '3-31': '这是你向我表白的日子呀，再想想～',
+    '4-1': '这天是我们说“先试一个月”的第一天，再想想～',
+    '4-2': '不是这天哦～提示：这天晚上，我在网易云的一起听里找来找去，都准备睡觉了……'
+  };
+
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(locked) return;
+      var k = btn.getAttribute('data-k');
+      if(k === '2-27'){
+        locked = true;
+        btn.classList.add('correct');
+        btns.forEach(function(b){ b.disabled = true; });
+        hint.textContent = '答对啦，信是你的了。';
+        hint.classList.add('show', 'good');
+        openLetter();
+      }else{
+        btn.classList.add('wrong');
+        setTimeout(function(){ btn.classList.remove('wrong'); }, 460);
+        hint.textContent = WRONG[k] || '再想想～';
+        hint.classList.add('show');
+        hint.classList.remove('good');
+      }
+    });
+  });
+
+  function openLetter(){
+    env.classList.add('open');
+    setTimeout(function(){ gate.classList.add('gate-out'); }, 1250);
+    setTimeout(function(){
+      gate.style.display = 'none';
+      letter.classList.add('show');
+      window.scrollTo(0, 0);
+      document.body.classList.add('reading');
+      startPetals();
+      startReveal();
+    }, 1850);
+  }
+
+  /* ---------- 读信时飘落的花瓣 ---------- */
+  var pcvs = $('#petals');
+  var pctx = pcvs ? pcvs.getContext('2d') : null;
+  var petals = [], pRunning = false, pLast = 0, pW = 0, pH = 0;
+  var PCOL = ['rgba(245,176,196,','rgba(240,150,178,','rgba(250,205,220,','rgba(233,133,163,','rgba(255,226,235,'];
+
+  function pLayout(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    pW = window.innerWidth; pH = window.innerHeight;
+    pcvs.width = Math.round(pW * dpr);
+    pcvs.height = Math.round(pH * dpr);
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function pMake(){
+    var n = Math.min(70, Math.max(32, Math.round(pW / 10)));
+    petals = [];
+    for(var i = 0; i < n; i++){
+      petals.push({
+        x: Math.random() * pW,
+        y: Math.random() * pH,
+        r: 8 + Math.random() * 9,
+        vy: 0.25 + Math.random() * 0.5,
+        sway: 14 + Math.random() * 26,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.006 + Math.random() * 0.01,
+        rot: Math.random() * Math.PI * 2,
+        rs: (Math.random() - 0.5) * 0.02,
+        fp: Math.random() * Math.PI * 2,
+        fs: 0.012 + Math.random() * 0.02,
+        a: 0.45 + Math.random() * 0.35,
+        c: PCOL[i % PCOL.length]
+      });
+    }
+  }
+  function pDraw(dt){
+    pctx.clearRect(0, 0, pW, pH);
+    for(var i = 0; i < petals.length; i++){
+      var p = petals[i];
+      if(dt){
+        p.ph += p.sp * dt; p.fp += p.fs * dt; p.rot += p.rs * dt;
+        p.y += p.vy * dt;
+        if(p.y > pH + 30){ p.y = -30; p.x = Math.random() * pW; }
+      }
+      var x = p.x + Math.sin(p.ph) * p.sway * 0.5;
+      var w = p.r, h = p.r * 1.3;
+      pctx.save();
+      pctx.translate(x, p.y);
+      pctx.rotate(p.rot);
+      pctx.scale(0.55 + 0.45 * Math.sin(p.fp), 1);
+      pctx.beginPath();
+      pctx.moveTo(0, -h * 0.55);
+      pctx.bezierCurveTo(w * 0.72, -h * 0.4, w * 0.66, h * 0.2, 0, h * 0.55);
+      pctx.bezierCurveTo(-w * 0.66, h * 0.2, -w * 0.72, -h * 0.4, 0, -h * 0.55);
+      pctx.closePath();
+      var g = pctx.createLinearGradient(0, -h * 0.55, 0, h * 0.55);
+      g.addColorStop(0, p.c + p.a + ')');
+      g.addColorStop(1, p.c + (p.a * 0.55).toFixed(2) + ')');
+      pctx.fillStyle = g;
+      pctx.fill();
+      pctx.restore();
+    }
+  }
+  function pLoop(ts){
+    if(!pRunning) return;
+    if(!pLast) pLast = ts;
+    var dt = Math.min(3, (ts - pLast) / 16.667);
+    pLast = ts;
+    pDraw(dt);
+    requestAnimationFrame(pLoop);
+  }
+  function startPetals(){
+    if(!pctx) return;
+    pLayout();
+    pMake();
+    if(reduce){ pDraw(0); return; }
+    pRunning = true;
+    pLast = 0;
+    requestAnimationFrame(pLoop);
+    window.addEventListener('resize', function(){
+      if(!pRunning) return;
+      pLayout();
+      pMake();
+    });
+  }
+
+  /* ---------- 段落渐显 ---------- */
+  function startReveal(){
+    var ps = $$('.p'), sign = $('#sign');
+    function showInView(){
+      var vh = window.innerHeight || 700;
+      ps.forEach(function(p){
+        if(p.classList.contains('show')) return;
+        var r = p.getBoundingClientRect();
+        if(r.top < vh * 0.92 && r.bottom > 0) p.classList.add('show');
+      });
+      var rs = sign.getBoundingClientRect();
+      if(rs.top < vh * 0.94) sign.classList.add('show');
+    }
+    if(reduce || !('IntersectionObserver' in window)){
+      ps.forEach(function(p){ p.classList.add('show'); });
+      sign.classList.add('show');
+      return;
+    }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    ps.forEach(function(p){ io.observe(p); });
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ sign.classList.add('show'); io2.disconnect(); }
+      });
+    }, { threshold: 0.2 });
+    io2.observe(sign);
+    setTimeout(showInView, 60);
+  }
+})();
+</script>
+</body>
+</html>
