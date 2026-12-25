@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-html{background:#ffeef3;}
+html{background:#ffeef3;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   background:
     radial-gradient(110% 70% at 50% 112%, rgba(255,182,205,.75), transparent 62%),
@@ -40,7 +40,7 @@ body.reading #petals{display:block;}
   position:relative;z-index:1;
   min-height:100vh;min-height:100dvh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:40px 20px 46px;
+  padding:calc(40px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(46px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   max-width:640px;margin:0 auto;
   transition:opacity .6s ease, transform .6s ease;
 }
@@ -144,7 +144,7 @@ body.reading #petals{display:block;}
 @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(3px);}}
 
 /* ===== 信页 ===== */
-#letter{display:none;position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 0 46px;}
+#letter{display:none;position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 0 calc(46px + env(safe-area-inset-bottom));}
 #letter.show{display:block;}
 
 /* 信纸 */
@@ -192,18 +192,36 @@ body.reading #petals{display:block;}
   .paper{padding:34px 20px 28px;}
   .p{font-size:16.2px;}
 }
+/* 大屏电脑：整体略放大，避免 1440/1920 屏幕上内容显得过小 */
+@media (min-width:1100px){
+  #gate{max-width:760px;}
+  .gate-title{font-size:40px;margin-bottom:38px;}
+  .envelope{width:340px;margin-bottom:40px;}
+  .quiz{max-width:460px;}
+  .q-title{font-size:22px;}
+  .opts button{font-size:18px;padding:16px 10px;}
+  #letter{max-width:760px;padding-top:48px;padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  .paper{margin:0 20px;padding:52px 56px 44px;}
+  .p{font-size:18px;line-height:2.05;}
+  .sign{font-size:18px;}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
   .p,.sign{opacity:1;transform:none;}
 }
 </style>
+<link rel="canonical" href="https://yiyiyi.me/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="给刘怡怡的一封信">
 <meta property="og:description" content="一封信，只能你来拆。">
-<meta property="og:url" content="https://x65003-cloud.github.io/for-liuyiyi/">
-<meta property="og:image" content="https://x65003-cloud.github.io/for-liuyiyi/cover.jpg">
+<meta property="og:url" content="https://yiyiyi.me/">
+<meta property="og:image" content="https://yiyiyi.me/cover.jpg">
 <meta property="og:image:width" content="500">
 <meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="给刘怡怡的一封信">
+<meta name="twitter:description" content="一封信，只能你来拆。">
+<meta name="twitter:image" content="https://yiyiyi.me/cover.jpg">
 <link rel="icon" href="cover.jpg">
 <link rel="apple-touch-icon" href="cover.jpg">
 </head>
